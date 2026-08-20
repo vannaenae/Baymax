@@ -19,12 +19,20 @@
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>LSMinimumSystemVersion</key>
-    <string>13.0</string>
+    <string>14.0</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
     <string>MIT License</string>
     <key>NSAppleEventsUsageDescription</key>
     <string>MacNotch uses Apple Events to run Quick Actions like toggling Dark Mode and adjusting volume.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>MacNotch shows upcoming events in the Calendar &amp; Reminders module.</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>MacNotch shows and lets you check off Reminders in the To-Do List module.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>MacNotch uses your approximate location to show local weather.</string>
+    <key>NSUserNotificationsUsageDescription</key>
+    <string>MacNotch posts native notifications for wellbeing reminders and Pomodoro phase changes.</string>
 </dict>
 </plist>

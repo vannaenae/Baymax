@@ -8,12 +8,15 @@ import Combine
 /// immediately on click-to-toggle.
 final class NotchViewModel: ObservableObject {
     @Published var isExpanded = false
+    /// Which module the expanded view is currently showing. Falls back to
+    /// the active profile's default (or first enabled) module when nil.
+    @Published var focusedModule: ModuleKind?
 
     let geometry: NotchGeometry
     let environment: AppEnvironment
 
     let collapsedSize: CGSize
-    let expandedSize = CGSize(width: 420, height: 220)
+    let expandedSize = CGSize(width: 460, height: 300)
 
     private var pendingWork: DispatchWorkItem?
 

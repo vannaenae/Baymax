@@ -78,28 +78,17 @@ final class NotchWindowController: NSWindowController {
                 self.hostingView?.interactiveRect = self.viewModel.interactiveFrame(in: panelSize)
             }
             .store(in: &cancellables)
-
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(screenParametersChanged),
-            name: NSApplication.didChangeScreenParametersNotification,
-            object: nil
-        )
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
 
-    @objc private func screenParametersChanged() {
-        guard let screen = window?.screen ?? NSScreen.main else { return }
-        let panelSize = window?.frame.size ?? .zero
-        let frame = CGRect(
-            x: screen.frame.midX - panelSize.width / 2,
-            y: screen.frame.maxY - panelSize.height,
-            width: panelSize.width,
-            height: panelSize.height
-        )
-        window?.setFrame(frame, display: true)
+    /// Toggles the expanded state — used by the global summon hotkey.
+    /// Screen additions/removals are handled by AppDelegate recreating all
+    /// controllers wholesale, so this controller doesn't need its own
+    /// screen-change observer.
+    func toggleExpanded() {
+        viewModel.toggleByClick()
     }
 }

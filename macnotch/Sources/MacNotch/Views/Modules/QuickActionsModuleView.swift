@@ -3,6 +3,7 @@ import SwiftUI
 struct QuickActionsModuleView: View {
     @ObservedObject var preferences: PreferencesStore
     @State private var volume: Double = 50
+    @State private var brightness: Double = Double(BrightnessController.currentBrightness() ?? 0.5) * 100
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -21,14 +22,19 @@ struct QuickActionsModuleView: View {
             }
 
             HStack(spacing: 6) {
-                Image(systemName: "speaker.wave.2.fill")
-                    .font(.system(size: 10))
+                Image(systemName: "speaker.wave.2.fill").font(.system(size: 10))
                 Slider(value: $volume, in: 0...100) { editing in
                     if !editing { SystemActions.setVolume(volume) }
                 }
-                .tint(.white)
+            }
+            HStack(spacing: 6) {
+                Image(systemName: "sun.max.fill").font(.system(size: 10))
+                Slider(value: $brightness, in: 0...100) { editing in
+                    if !editing { BrightnessController.setBrightness(Float(brightness / 100)) }
+                }
             }
         }
+        .tint(.white)
     }
 }
 
